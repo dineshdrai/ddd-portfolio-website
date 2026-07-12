@@ -1,0 +1,1 @@
+import type { MetadataRoute } from 'next'; import { services } from '@/lib/services'; export default function sitemap():MetadataRoute.Sitemap{return ['','/about','/services','/blog','/contact',...services.map(s=>`/services/${s.slug}`)].map(url=>({url:`https://dineshddigital.com${url}`,lastModified:new Date()}))}

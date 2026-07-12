@@ -1,26 +1,6 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+:root { --ink:#070a17; --panel:rgba(18,25,52,.62); --line:rgba(148,163,184,.16); --muted:#a5afc5; --blue:#65c7ff; --purple:#9b7bff; }
+* { box-sizing:border-box } html { scroll-behavior:smooth } body { margin:0; color:#f8fafc; background:var(--ink); font-family:Arial, Helvetica, sans-serif; overflow-x:hidden; }
+body::before { content:""; position:fixed; inset:0; pointer-events:none; background:radial-gradient(circle at 15% 0%,rgba(69,102,255,.17),transparent 25rem),radial-gradient(circle at 90% 24%,rgba(147,51,234,.13),transparent 27rem); z-index:-1 }
+.shell { max-width:1180px; margin:auto; padding:0 24px }.glass { background:var(--panel); border:1px solid var(--line); box-shadow:0 18px 60px rgba(0,0,0,.24); backdrop-filter:blur(18px) }.eyebrow { color:#7dd3fc; font-size:.72rem; font-weight:800; letter-spacing:.17em; text-transform:uppercase }.gradient-text { background:linear-gradient(100deg,#fff 15%,#8bd9ff 56%,#b99aff); -webkit-background-clip:text; color:transparent }.btn { display:inline-flex; align-items:center; gap:.55rem; border-radius:999px; padding:.82rem 1.18rem; font-size:.9rem; font-weight:700; transition:.25s; }.btn-primary { background:linear-gradient(100deg,#37a9ff,#8055ef); box-shadow:0 8px 28px rgba(82,126,255,.36) }.btn-primary:hover { transform:translateY(-2px); box-shadow:0 13px 34px rgba(82,126,255,.5) }.btn-outline { border:1px solid var(--line); color:#e2e8f0 }.btn-outline:hover { border-color:#7dd3fc; background:#ffffff0b }.grid-line { background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px); background-size:52px 52px }

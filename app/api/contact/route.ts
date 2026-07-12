@@ -1,0 +1,3 @@
+import { NextResponse } from "next/server"; import { z } from "zod";
+const schema=z.object({name:z.string().min(2).max(100),email:z.email(),phone:z.string().max(40).optional(),company:z.string().max(100).optional(),service:z.string().max(100),message:z.string().min(10).max(3000)});
+export async function POST(request:Request){try{const data=schema.parse(await request.json());console.info('Contact enquiry received', {name:data.name,email:data.email,service:data.service});return NextResponse.json({ok:true,message:'Message received'});}catch{return NextResponse.json({ok:false,message:'Invalid submission'},{status:400})}}

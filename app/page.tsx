@@ -1,65 +1,11 @@
-import Image from "next/image";
-
-export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
-}
+import Link from "next/link";
+import { ArrowRight, BarChart3, Bot, BrainCircuit, Check, Globe2, Sparkles, Zap } from "lucide-react";
+import { PageShell } from "@/components/site-shell";
+import { Reveal } from "@/components/reveal";
+const services=[['AI Marketing Strategy','Build a smarter, measurable growth plan around your customers.','BrainCircuit'],['Marketing Automation','Turn routine follow-up into consistently great customer experiences.','Zap'],['SEO & Content Systems','Create high-intent content that gets discovered and earns trust.','Globe2']];
+const icons={BrainCircuit,Zap,Globe2};
+export default function Home(){return <PageShell><main><section className="grid-line relative overflow-hidden"><div className="shell grid min-h-[680px] items-center gap-10 py-24 lg:grid-cols-[1.08fr_.92fr]"><Reveal><p className="eyebrow">AI Marketing Expert · Nepal & Worldwide</p><h1 className="mt-6 max-w-3xl text-5xl font-black leading-[1.02] tracking-[-.055em] sm:text-7xl">Marketing that thinks. <span className="gradient-text">Growth that compounds.</span></h1><p className="mt-7 max-w-xl text-lg leading-8 text-slate-300">I help ambitious businesses use AI, automation, and sharp strategy to create marketing that moves faster and performs better.</p><div className="mt-9 flex flex-wrap gap-3"><Link href="/contact" className="btn btn-primary">Book a free consultation <ArrowRight size={17}/></Link><Link href="/services" className="btn btn-outline">Explore services</Link></div><div className="mt-12 flex gap-8 text-sm"><div><b className="block text-2xl">AI-first</b><span className="text-slate-400">approach</span></div><div><b className="block text-2xl">Human</b><span className="text-slate-400">thinking, always</span></div></div></Reveal><Reveal className="relative"><div className="glass relative mx-auto max-w-md overflow-hidden rounded-[2rem] p-6"><div className="absolute -right-16 -top-16 h-52 w-52 rounded-full bg-sky-400/30 blur-3xl"/><div className="relative flex items-center justify-between"><div><p className="text-sm text-slate-400">Growth intelligence</p><p className="mt-1 text-xl font-bold">Your next move, clear.</p></div><span className="rounded-full bg-sky-400/15 p-3 text-sky-300"><Sparkles/></span></div><div className="mt-8 rounded-2xl border border-white/10 bg-[#0b1020] p-5"><p className="text-xs text-slate-500">CAMPAIGN PERFORMANCE</p><div className="mt-6 flex h-32 items-end gap-3">{[35,56,46,74,62,91,83].map((h,i)=><div key={i} style={{height:`${h}%`}} className="flex-1 rounded-t-md bg-gradient-to-t from-violet-600 to-sky-300"/>)}</div><div className="mt-4 flex justify-between text-xs text-slate-500"><span>Week 01</span><span>Week 07</span></div></div><div className="mt-5 flex items-center gap-3 rounded-2xl bg-white/5 p-4"><span className="rounded-xl bg-emerald-400/15 p-2 text-emerald-300"><BarChart3 size={18}/></span><div><p className="text-sm font-semibold">Insight activated</p><p className="text-xs text-slate-400">Your audience is ready to engage.</p></div></div></div></Reveal></div></section>
+<section className="shell py-24"><Reveal><p className="eyebrow">What I do</p><div className="mt-4 flex flex-wrap items-end justify-between gap-6"><h2 className="max-w-xl text-3xl font-bold tracking-tight sm:text-5xl">Make your marketing work harder, without making it noisier.</h2><Link className="text-sm text-sky-300" href="/services">All services →</Link></div></Reveal><div className="mt-12 grid gap-5 md:grid-cols-3">{services.map(([t,d,icon])=>{const I=icons[icon as keyof typeof icons];return <Reveal key={t}><div className="glass h-full rounded-3xl p-7 transition duration-300 hover:-translate-y-2 hover:border-sky-300/40"><I className="text-sky-300"/><h3 className="mt-8 text-xl font-bold">{t}</h3><p className="mt-3 text-sm leading-6 text-slate-400">{d}</p><Link className="mt-7 inline-block text-sm font-semibold text-white" href="/services">Learn more <ArrowRight className="inline" size={15}/></Link></div></Reveal>})}</div></section>
+<section className="border-y border-white/8 bg-white/[.025]"><div className="shell grid gap-9 py-16 md:grid-cols-4">{[['24+','Projects shaped'],['10+','Growth systems'],['5+','Years learning'],['100%','Practical focus']].map(([n,l])=><div key={l}><p className="gradient-text text-4xl font-bold">{n}</p><p className="mt-2 text-sm text-slate-400">{l}</p></div>)}</div></section>
+<section className="shell grid gap-14 py-24 lg:grid-cols-2"><Reveal><p className="eyebrow">A better way to grow</p><h2 className="mt-4 text-4xl font-bold tracking-tight">A strategic partner, not another vendor.</h2><p className="mt-5 max-w-lg leading-7 text-slate-400">The best systems are simple enough to use and powerful enough to matter. I blend thoughtful marketing with practical AI implementation, so your team can move with confidence.</p><Link href="/about" className="btn btn-outline mt-8">Meet Dinesh <ArrowRight size={16}/></Link></Reveal><Reveal><div className="glass rounded-3xl p-7">{['AI-first strategy built around your business','Clear reporting, meaningful decisions','Automation that still feels personal','Implementation your team can own'].map(x=><div key={x} className="flex gap-4 border-b border-white/8 py-5 last:border-0"><span className="mt-0.5 text-sky-300"><Check size={18}/></span><p className="font-medium text-slate-200">{x}</p></div>)}</div></Reveal></section>
+<section className="shell pb-24"><div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-sky-500 via-indigo-600 to-violet-700 px-7 py-16 text-center sm:px-14"><div className="absolute inset-0 opacity-30 [background-image:radial-gradient(circle_at_50%_0%,white,transparent_45%)]"/><div className="relative"><p className="eyebrow text-sky-100">The next step is simple</p><h2 className="mx-auto mt-4 max-w-2xl text-4xl font-bold sm:text-5xl">Ready to grow with AI?</h2><p className="mx-auto mt-4 max-w-lg text-sky-100">Let&apos;s turn your most valuable marketing opportunities into a focused plan.</p><Link href="/contact" className="btn mt-8 bg-white text-slate-900">Start a conversation <ArrowRight size={16}/></Link></div></div></section></main></PageShell>}
